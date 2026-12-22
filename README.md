@@ -9,7 +9,7 @@ A lightweight Userscript that removes every "Upgrade" promotion button from all 
 
 ## Features
 
-- **Universal Removal:** Detects and deletes any element whose class contains `button-promotion`, covering every variant used across Proton apps (`button-promotion--icon-gradient`, `button-promotion--purple-blue-gradient`, and any future suffix).
+- **Universal Removal:** Detects and deletes any element whose class contains `button-promotion` or `bg-promotion`, covering every variant used across Proton apps (`button-promotion--icon-gradient`, `button-promotion--purple-blue-gradient`, `bg-promotion-gradient-horizontal`, and any future suffix).
 - **Dynamic SPA Support:** Uses a `MutationObserver` so upgrade buttons are removed even when they appear after navigation, route changes, or lazy rendering.
 - **Attribute-Aware:** Watches for `class` mutations on existing elements, so buttons that become promotion buttons later are still caught.
 - **Ultra Lightweight & Fast:** Built with clean native JavaScript, no dependencies, no external requests, no runtime overhead.
@@ -23,7 +23,7 @@ A lightweight Userscript that removes every "Upgrade" promotion button from all 
    - [Violentmonkey](https://violentmonkey.github.io/) (Recommended)
    - [Tampermonkey](https://www.tampermonkey.net/)
 2. Open your userscript manager dashboard and create a new script.
-3. Paste the contents of `Remove Upgrade Button for Proton.user.js` into the editor.
+3. Paste the contents of `Remove-Upgrade-Button4Proton.user.js` into the editor.
 4. Save the script.
 
 - Easy installation: [Greasyfork](https://greasyfork.org/en/scripts/599797-remove-upgrade-button-for-proton) (Recommended)
@@ -31,11 +31,11 @@ A lightweight Userscript that removes every "Upgrade" promotion button from all 
 
 ## How It Works
 
-1. **Class Prefix Matching:** Uses the CSS attribute selector `[class*="button-promotion"]` so it matches `button-promotion`, `button-promotion--icon-gradient`, `button-promotion--purple-blue-gradient`, and any other class that starts with that prefix.
+1. **Class Prefix Matching:** Uses the CSS attribute selectors `[class*="button-promotion"]` and `[class*="bg-promotion"]` so it matches `button-promotion`, `button-promotion--icon-gradient`, `button-promotion--purple-blue-gradient`, `bg-promotion`, `bg-promotion-gradient-horizontal`, and any other class that starts with those prefixes.
 2. **Initial Sweep:** On load, scans the entire DOM and removes every matching element already present.
 3. **Live Monitoring:** A `MutationObserver` on `document.documentElement` listens for:
    - **Added nodes:** Newly inserted subtrees are scanned for upgrade buttons.
-   - **Attribute changes:** Existing elements that receive a `button-promotion*` class are removed immediately.
+   - **Attribute changes:** Existing elements that receive a `button-promotion*` or `bg-promotion*` class are removed immediately.
 4. **No Side Effects:** Only elements carrying the promotion class are touched. No global filters, no color overrides, no interference with Proton's normal UI behavior.
 
 ---
